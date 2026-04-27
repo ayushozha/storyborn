@@ -1,0 +1,79 @@
+<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">STORYBORN banner</title>
+  <desc id="desc">A cinematic banner for STORYBORN showing voice, avatar, agents, canon, and manhwa panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#05070B"/>
+      <stop offset="0.48" stop-color="#071826"/>
+      <stop offset="1" stop-color="#1B0E14"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2EE8D6"/>
+      <stop offset="1" stop-color="#8CF7EF"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6B5B"/>
+      <stop offset="1" stop-color="#FFC1A8"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.91 0 0 0 0 0.84 0 0 0 0.42 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <path d="M0 336 C190 290 296 389 472 335 C685 270 810 251 1027 316 C1134 348 1200 338 1280 308 V420 H0 V336Z" fill="#0A2540" opacity="0.72"/>
+  <path d="M0 76 H1280" stroke="#2EE8D6" stroke-opacity="0.16"/>
+  <path d="M0 344 H1280" stroke="#FF6B5B" stroke-opacity="0.22"/>
+
+  <g opacity="0.14">
+    <path d="M80 38 V382 M160 38 V382 M240 38 V382 M320 38 V382 M400 38 V382 M480 38 V382 M560 38 V382 M640 38 V382 M720 38 V382 M800 38 V382 M880 38 V382 M960 38 V382 M1040 38 V382 M1120 38 V382 M1200 38 V382" stroke="#F4EFE6"/>
+    <path d="M40 120 H1240 M40 190 H1240 M40 260 H1240 M40 330 H1240" stroke="#F4EFE6"/>
+  </g>
+
+  <g transform="translate(74 66)">
+    <text x="0" y="46" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="8">STORYBORN</text>
+    <text x="4" y="86" fill="#8CF7EF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">Real-time cinematic worlds that talk back</text>
+    <text x="4" y="132" fill="#F4EFE6" fill-opacity="0.82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18">Voice-first manhwa co-creation with an embodied AI Director, parallel story agents, live canon, and remixable artifacts.</text>
+  </g>
+
+  <g transform="translate(850 56)" filter="url(#softGlow)">
+    <circle cx="124" cy="120" r="82" fill="#0A2540" stroke="url(#cyan)" stroke-width="3"/>
+    <circle cx="98" cy="104" r="10" fill="#8CF7EF"/>
+    <circle cx="150" cy="104" r="10" fill="#8CF7EF"/>
+    <path d="M94 146 C112 162 138 162 156 146" stroke="#FFB39C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M62 88 C88 42 160 42 186 88" stroke="#F4EFE6" stroke-opacity="0.82" stroke-width="8" stroke-linecap="round"/>
+    <path d="M42 123 C10 104 10 80 42 58" stroke="#2EE8D6" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+    <path d="M206 58 C238 80 238 104 206 123" stroke="#FF6B5B" stroke-width="6" stroke-linecap="round" opacity="0.82"/>
+    <rect x="44" y="228" width="160" height="38" rx="19" fill="#111722" stroke="#2EE8D6" stroke-opacity="0.45"/>
+    <text x="72" y="253" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">AI DIRECTOR</text>
+  </g>
+
+  <g transform="translate(80 244)">
+    <rect x="0" y="0" width="124" height="86" rx="10" fill="#F4EFE6" opacity="0.92"/>
+    <rect x="14" y="12" width="96" height="12" rx="6" fill="#0A2540"/>
+    <rect x="14" y="34" width="66" height="8" rx="4" fill="#FF6B5B"/>
+    <rect x="14" y="52" width="92" height="8" rx="4" fill="#0A2540" opacity="0.75"/>
+    <rect x="145" y="0" width="124" height="86" rx="10" fill="#F4EFE6" opacity="0.92"/>
+    <path d="M160 66 L196 20 L216 48 L236 30 L254 66H160Z" fill="#0A2540"/>
+    <rect x="290" y="0" width="124" height="86" rx="10" fill="#F4EFE6" opacity="0.92"/>
+    <circle cx="330" cy="40" r="22" fill="#FF6B5B"/>
+    <path d="M350 64 C366 46 382 38 400 36" stroke="#0A2540" stroke-width="7" stroke-linecap="round"/>
+    <rect x="435" y="0" width="124" height="86" rx="10" fill="#F4EFE6" opacity="0.92"/>
+    <path d="M456 25 H535 M456 45 H522 M456 65 H500" stroke="#0A2540" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(672 266)">
+    <rect x="0" y="0" width="102" height="34" rx="17" fill="#111722" stroke="#2EE8D6" stroke-opacity="0.56"/>
+    <text x="20" y="22" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">WORLD</text>
+    <rect x="114" y="0" width="122" height="34" rx="17" fill="#111722" stroke="#FF6B5B" stroke-opacity="0.56"/>
+    <text x="131" y="22" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CHARACTER</text>
+    <rect x="248" y="0" width="100" height="34" rx="17" fill="#111722" stroke="#2EE8D6" stroke-opacity="0.56"/>
+    <text x="268" y="22" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">PANEL</text>
+    <rect x="360" y="0" width="98" height="34" rx="17" fill="#111722" stroke="#FF6B5B" stroke-opacity="0.56"/>
+    <text x="382" y="22" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">VOICE</text>
+    <rect x="470" y="0" width="98" height="34" rx="17" fill="#111722" stroke="#2EE8D6" stroke-opacity="0.56"/>
+    <text x="491" y="22" fill="#F4EFE6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CANON</text>
+  </g>
+</svg>

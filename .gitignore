@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+!.env.local.example
+node_modules/
+.tmp_bodhi_realtime_agent/
+apps/voice/.storyborn/
+dist/
+.next/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+output/
+.playwright-mcp/
+*.tsbuildinfo
+*.log
