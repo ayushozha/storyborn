@@ -1,29 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-/* =========================================================
-   Storyborn studio Playwright smoke + accessibility (C14, C15)
-   =========================================================
-   Ground rule: per `docs/demo/REAL_BACKEND_REQUIREMENTS.md`, the
-   studio refuses to render dummy story content when the backend
-   is offline. So these E2E tests deliberately do NOT inject
-   fake panels/world events into the live React tree (we tried
-   that with a `WebSocket` override and Next 16's HMR pipeline
-   shadowed the studio's own client). Reducer-level coverage of
-   `session.ready`, `panel.updated`, and `canon.updated` lives in
-   `apps/web/lib/studio-state.test.ts` (already green in CI).
-
-   What this file IS responsible for:
-   - C03 — three-column shell renders.
-   - C04 — voice controller exposes Start mic + Mute (disabled).
-   - C12 — `Show card` and `JSON` export buttons are present
-            (and disabled until real events arrive).
-   - C14 — axe-core sees no critical/serious violations on the
-            empty studio.
-   - C15 — these tests run from `pnpm --filter @storyborn/web test:e2e`.
-*/
-
-test.describe('Storyborn studio smoke', () => {
+test.describe('Storyborn cinematic landing', () => {
   test.beforeEach(async ({ page }) => {
     page.on('pageerror', (err) => console.log('[browser pageerror]', err.message));
     page.on('console', (msg) => {
@@ -31,67 +9,76 @@ test.describe('Storyborn studio smoke', () => {
     });
   });
 
-  test('C03 — renders three-column shell with empty states', async ({ page }) => {
+  test('renders the cinematic landing hero with working primary routes', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /voice-first cinematic world engine/i })).toBeVisible();
-    // Left rail
-    await expect(page.locator('.left-rail .director-avatar')).toBeVisible();
-    await expect(page.locator('.left-rail .voice-controller')).toBeVisible();
-    await expect(page.locator('.left-rail .transcript')).toBeVisible();
-    // Center stage
-    await expect(page.locator('.center-stage .panel-board')).toBeVisible();
-    await expect(page.locator('.panel-board .story-panel')).toHaveCount(4);
-    await expect(page.locator('.center-stage .direction-form')).toBeVisible();
-    // Right rail
-    await expect(page.locator('.right-rail .world-panel')).toBeVisible();
-    await expect(page.locator('.right-rail .timeline')).toBeVisible();
-    await expect(page.locator('.right-rail .activity-feed')).toBeVisible();
-    await expect(page.locator('.right-rail .upload-panel')).toBeVisible();
+
+    await expect(page.getByRole('navigation', { name: /Storyborn navigation/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Speak a world into/i })).toBeVisible();
+    await expect(page.getByText(/LIVE DIRECTOR SYSTEM/i)).toBeVisible();
+    await expect(page.getByLabel(/Live AI Director console/i)).toBeVisible();
+    await expect(page.getByLabel(/Live production pipeline/i)).toContainText(/Director/);
+
+    await expect(page.getByRole('link', { name: /Open Studio/i }).first()).toHaveAttribute(
+      'href',
+      '/dashboard'
+    );
+    await expect(page.getByRole('link', { name: /^Demo$/i }).first()).toHaveAttribute(
+      'href',
+      '/demo'
+    );
   });
 
-  test('C04 — voice controller exposes Start / Stop / Mute, all disabled before connection', async ({
-    page
-  }) => {
+  test('uses real Storyborn visual assets for the format and canon sections', async ({ page }) => {
     await page.goto('/');
-    const buttons = page.locator('.voice-controller .control-row button');
-    await expect(buttons).toHaveCount(3);
-    const start = buttons.nth(0);
-    const stop = buttons.nth(1);
-    const mute = buttons.nth(2);
-    await expect(start).toContainText(/Start/i);
-    await expect(stop).toContainText(/Stop/i);
-    await expect(mute).toContainText(/Mute/i);
-    // Before audio session starts, all three are disabled.
-    await expect(start).toBeDisabled();
-    await expect(stop).toBeDisabled();
-    await expect(mute).toBeDisabled();
-    // Mute reflects unmuted aria state and exposes a Mute microphone label.
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
-    await expect(mute).toHaveAttribute('aria-label', 'Mute microphone');
+
+    await page.getByRole('link', { name: /Formats/i }).click();
+    await expect(
+      page.getByRole('heading', { name: /same story can become a panel/i })
+    ).toBeVisible();
+    await expect(page.locator('.sb-format-card')).toHaveCount(4);
+
+    const formatImagesLoaded = await page.locator('.sb-format-card img').evaluateAll((imgs) =>
+      imgs.every((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)
+    );
+    expect(formatImagesLoaded).toBe(true);
+
+    await page.getByRole('link', { name: /Canon/i }).click();
+    await expect(
+      page.getByRole('heading', { name: /world rewrites itself live/i })
+    ).toBeVisible();
+    await expect(page.getByText(/Rival is secretly his sister/i)).toBeVisible();
+
+    const retconLoaded = await page.locator('.sb-retcon-image img').evaluate((img) => {
+      return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0;
+    });
+    expect(retconLoaded).toBe(true);
   });
 
-  test('C12 — export buttons are present and gated on a real episode', async ({ page }) => {
+  test('keeps the cinematic animation hooks active', async ({ page }) => {
     await page.goto('/');
-    const showCard = page.getByRole('button', { name: /Show card/i });
-    const json = page.getByRole('button', { name: /^JSON$/i });
-    const serverExport = page.getByRole('button', { name: /Server export/i });
-    await expect(showCard).toBeVisible();
-    await expect(showCard).toBeDisabled();
-    await expect(json).toBeVisible();
-    await expect(json).toBeDisabled();
-    await expect(serverExport).toBeVisible();
-    await expect(serverExport).toBeDisabled();
+
+    const animations = await page.evaluate(() => {
+      const animationName = (selector: string) => {
+        const element = document.querySelector(selector);
+        return element ? getComputedStyle(element).animationName : '';
+      };
+      return {
+        title: animationName('.sb-title span'),
+        avatar: animationName('.sb-avatar-head'),
+        ribbon: animationName('.sb-agent-track'),
+        waveform: animationName('.sb-wave i')
+      };
+    });
+
+    expect(animations.title).toContain('sb-text-light');
+    expect(animations.avatar).toContain('sb-avatar-breathe');
+    expect(animations.ribbon).toContain('sb-marquee');
+    expect(animations.waveform).toContain('sb-wave');
   });
 
-  test('C13 — visual reference upload UI is present', async ({ page }) => {
+  test('has no critical or serious accessibility violations', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.upload-panel input[type="file"]')).toBeAttached();
-  });
 
-  test('C14 — axe finds no critical/serious accessibility violations on the empty studio', async ({
-    page
-  }) => {
-    await page.goto('/');
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .disableRules(['region', 'color-contrast'])
@@ -103,11 +90,9 @@ test.describe('Storyborn studio smoke', () => {
     expect(critical, 'no critical/serious axe violations').toEqual([]);
   });
 
-  test('C14 — desktop and mobile viewports render without horizontal overflow', async ({
-    browser
-  }) => {
+  test('renders without horizontal overflow across desktop and mobile sizes', async ({ browser }) => {
     for (const viewport of [
-      { width: 1440, height: 900, label: 'desktop' },
+      { width: 1440, height: 960, label: 'desktop' },
       { width: 1280, height: 720, label: 'laptop' },
       { width: 768, height: 1024, label: 'tablet' },
       { width: 390, height: 844, label: 'mobile' }
@@ -117,9 +102,7 @@ test.describe('Storyborn studio smoke', () => {
       });
       const page = await context.newPage();
       await page.goto('/');
-      await expect(
-        page.getByRole('heading', { name: /voice-first cinematic world engine/i })
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Speak a world into/i })).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
       );

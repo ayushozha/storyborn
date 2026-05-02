@@ -132,7 +132,7 @@ export const generateCharactersTool: StoryTool<
         schemaName: 'CharacterCast',
         modelTier: 'background',
         temperature: 0.9,
-        maxOutputTokens: 1600
+        maxOutputTokens: 5000
       });
 
       // Two-pass: first assign IDs, then resolve relationship targets by name.

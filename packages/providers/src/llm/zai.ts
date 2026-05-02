@@ -12,7 +12,7 @@ import type {
   ModelTier
 } from './types.js';
 
-const MODELS_BY_TIER: Record<ModelTier, string[]> = {
+const DEFAULT_MODELS_BY_TIER: Record<ModelTier, string[]> = {
   director: ['glm-4.6', 'glm-4.5-air'],
   background: ['glm-4.5-air', 'glm-4.6'],
   visual: ['glm-4.6v', 'glm-4.6', 'glm-4.5-air']
@@ -23,12 +23,14 @@ export interface ZaiProviderOptions {
   /** Round-robin pool of API keys (ZAI_API_KEY_1..5). */
   apiKeys: string[];
   baseURL?: string;
+  modelsByTier?: Partial<Record<ModelTier, string[]>>;
 }
 
 export class ZaiProvider {
   readonly name = 'zai' as const;
   private readonly keys: string[];
   private readonly baseURL: string;
+  private readonly modelsByTier: Record<ModelTier, string[]>;
   private cursor = 0;
 
   constructor(opts: ZaiProviderOptions) {
@@ -37,13 +39,19 @@ export class ZaiProvider {
     }
     this.keys = opts.apiKeys;
     this.baseURL = opts.baseURL ?? 'https://api.z.ai/api/coding/paas/v4';
+    this.modelsByTier = {
+      director: mergeModels(opts.modelsByTier?.director, DEFAULT_MODELS_BY_TIER.director),
+      background: mergeModels(opts.modelsByTier?.background, DEFAULT_MODELS_BY_TIER.background),
+      visual: mergeModels(opts.modelsByTier?.visual, DEFAULT_MODELS_BY_TIER.visual)
+    };
   }
 
   toJSON() {
     return {
       name: this.name,
       keyCount: this.keys.length,
-      baseURL: this.baseURL
+      baseURL: this.baseURL,
+      modelsByTier: this.modelsByTier
     };
   }
 
@@ -63,14 +71,14 @@ export class ZaiProvider {
 
   /** Escape hatch for tool-calling code that needs the raw AI SDK model. */
   _modelForTier(tier: ModelTier): LanguageModel {
-    return this.modelFor(this.nextKey(), MODELS_BY_TIER[tier][0]) as LanguageModel;
+    return this.modelFor(this.nextKey(), this.modelsByTier[tier][0]) as LanguageModel;
   }
 
   private async withKeyRotation<T>(
     tier: ModelTier | undefined,
     call: (model: LanguageModel) => Promise<T>
   ): Promise<T> {
-    const models = MODELS_BY_TIER[tier ?? 'background'];
+    const models = this.modelsByTier[tier ?? 'background'];
     const attemptsPerModel = Math.min(this.keys.length, 2);
     const attempts = models.flatMap((modelId) =>
       Array.from({ length: attemptsPerModel }, () => ({ modelId, key: this.nextKey() }))
@@ -131,6 +139,18 @@ export class ZaiProvider {
     );
     return result.object;
   }
+}
+
+function mergeModels(configured: string[] | undefined, fallback: string[]): string[] {
+  const seen = new Set<string>();
+  const models: string[] = [];
+  for (const model of [...(configured ?? []), ...fallback]) {
+    const trimmed = model.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    models.push(trimmed);
+  }
+  return models;
 }
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {

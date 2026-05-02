@@ -484,7 +484,7 @@ function Transcript({ transcript }: { transcript: StudioState['transcript'] }) {
         </div>
       </div>
       {transcript.length ? (
-        <ol>
+        <ol tabIndex={0}>
           {transcript.slice(-12).map((line) => (
             <li key={line.id} className={line.speaker}>
               <span>{line.speaker}</span>
@@ -659,7 +659,7 @@ function CanonTimeline({ state }: { state: StudioState }) {
         <Link2 size={20} />
       </div>
       {state.canon.length ? (
-        <ol>
+        <ol tabIndex={0}>
           {state.canon.map((event) => (
             <li key={event.id} className={event.eventType === 'twist_added' ? 'twist' : ''}>
               <span>v{event.version}</span>
@@ -687,7 +687,7 @@ function VideoJobs({ state }: { state: StudioState }) {
         <Film size={20} />
       </div>
       {state.videos.length ? (
-        <ol>
+        <ol tabIndex={0}>
           {state.videos.slice(0, 4).map((job) => (
             <li key={job.id} className={job.status}>
               <span>{job.provider}</span>
@@ -718,7 +718,7 @@ function AgentActivityFeed({ state }: { state: StudioState }) {
         </div>
       </div>
       {state.activity.length ? (
-        <ol>
+        <ol tabIndex={0}>
           {state.activity.map((event) => (
             <li key={event.id} className={event.state}>
               <span>{event.agent}</span>

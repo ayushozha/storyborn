@@ -1,6 +1,7 @@
-import type { NextConfig } from 'next';
+import { withAvatarkit } from '@spatialwalk/avatarkit/next';
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@storyborn/shared'],
   images: {
@@ -12,4 +13,4 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+export default withAvatarkit(nextConfig);

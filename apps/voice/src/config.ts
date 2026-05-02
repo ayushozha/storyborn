@@ -2,6 +2,7 @@ import {
   createImageProvider,
   createLlmProvider,
   createVideoProvider,
+  FallbackImageProvider,
   FallbackLlmProvider,
   type ImageProvider,
   type ImageProviderId,
@@ -24,7 +25,15 @@ export function buildAppConfig(env: AppEnv): AppConfig {
   const primaryLlm = createLlmProvider({
     llmProvider: env.llmProvider,
     zai: secrets.zaiKeys.length
-      ? { apiKeys: secrets.zaiKeys, baseURL: models.zaiBaseURL }
+      ? {
+          apiKeys: secrets.zaiKeys,
+          baseURL: models.zaiBaseURL,
+          modelsByTier: {
+            director: models.zaiDirectorModels,
+            background: models.zaiBackgroundModels,
+            visual: models.zaiVisualModels
+          }
+        }
       : undefined,
     google: secrets.googleApiKey ? { apiKey: secrets.googleApiKey } : undefined,
     openai: secrets.openaiApiKey ? { apiKey: secrets.openaiApiKey } : undefined
@@ -49,11 +58,11 @@ export function buildAppConfig(env: AppEnv): AppConfig {
   const llm =
     llmFallbacks.length > 1 ? new FallbackLlmProvider(llmFallbacks) : primaryLlm;
 
-  const image = createImageProvider(buildImageEnv(env, env.imageProvider));
+  const image = buildImageProviderWithFallbacks(env, env.imageProvider);
   const imageEdit =
     env.imageEditProvider === env.imageProvider
       ? image
-      : createImageProvider(buildImageEnv(env, env.imageEditProvider));
+      : buildImageProviderWithFallbacks(env, env.imageEditProvider);
   const video =
     env.videoProvider === 'seedance'
       ? createVideoProvider({
@@ -94,4 +103,18 @@ function buildImageEnv(env: AppEnv, slot: ImageProviderId) {
       ? { endpoint: secrets.veldaEndpoint, apiKey: secrets.veldaApiKey }
       : undefined
   };
+}
+
+function buildImageProviderWithFallbacks(env: AppEnv, slot: ImageProviderId) {
+  const providers: ImageProvider[] = [createImageProvider(buildImageEnv(env, slot))];
+  const fallbackSlots: ImageProviderId[] = ['cogview', 'gemini', 'openai', 'replicate', 'huggingface', 'velda'];
+  for (const fallbackSlot of fallbackSlots) {
+    if (fallbackSlot === slot) continue;
+    try {
+      providers.push(createImageProvider(buildImageEnv(env, fallbackSlot)));
+    } catch {
+      /* Optional provider not configured. */
+    }
+  }
+  return providers.length > 1 ? new FallbackImageProvider(providers) : providers[0];
 }

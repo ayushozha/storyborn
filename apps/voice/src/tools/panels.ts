@@ -188,6 +188,8 @@ export const generatePanelsTool: StoryTool<typeof generateInputSchema, StoryPane
                   ...panel,
                   status: 'ready',
                   imageUrl: r.imageUrl,
+                  provider: ctx.image.name === 'mock' ? undefined : ctx.image.name,
+                  modelId: r.model,
                   generatedAt: new Date().toISOString()
                 }
               : {
@@ -374,6 +376,8 @@ export const regeneratePanelsTool: StoryTool<
                     .filter((b): b is NonNullable<typeof b> => b !== null),
                   status: 'ready',
                   imageUrl: r.imageUrl,
+                  provider: ctx.image.name === 'mock' ? undefined : ctx.image.name,
+                  modelId: r.model,
                   generatedAt: new Date().toISOString(),
                   error: undefined
                 }

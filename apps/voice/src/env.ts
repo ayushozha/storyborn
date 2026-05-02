@@ -89,6 +89,14 @@ function pickEnum<T extends string>(value: string | undefined, allowed: readonly
   throw new EnvError(`Invalid env value`, { allowed, received: value });
 }
 
+function readModelList(...values: (string | undefined)[]): string[] | undefined {
+  const models = values
+    .flatMap((value) => (value ?? '').split(','))
+    .map((value) => value.trim())
+    .filter(Boolean);
+  return models.length ? [...new Set(models)] : undefined;
+}
+
 const LLM_PROVIDERS = ['zai', 'google', 'openai'] as const;
 const IMAGE_PROVIDERS = [
   'cogview',
@@ -138,6 +146,10 @@ export function loadEnv() {
   const openaiImageModel = process.env.OPENAI_IMAGE_MODEL?.trim() || undefined;
   const seedanceModel = process.env.SEEDANCE_MODEL?.trim() || undefined;
   const seedanceBaseURL = process.env.SEEDANCE_QUEUE_BASE_URL?.trim() || undefined;
+  const zaiModel = process.env.ZAI_MODEL?.trim() || undefined;
+  const zaiDirectorModels = readModelList(process.env.ZAI_MODEL_DIRECTOR, zaiModel);
+  const zaiBackgroundModels = readModelList(process.env.ZAI_MODEL_BACKGROUND, zaiModel);
+  const zaiVisualModels = readModelList(process.env.ZAI_MODEL_VISUAL, zaiModel);
   const zaiBaseURL =
     process.env.ZAI_BASE_URL?.trim() || process.env.ZHIPU_BASE_URL?.trim() || undefined;
   const cogviewBaseURL =
@@ -201,6 +213,9 @@ export function loadEnv() {
       seedance: seedanceModel,
       seedanceBaseURL,
       zaiBaseURL,
+      zaiDirectorModels,
+      zaiBackgroundModels,
+      zaiVisualModels,
       cogviewBaseURL
     }),
 
@@ -226,7 +241,12 @@ export function loadEnv() {
         huggingface: Boolean(huggingfaceApiKey),
         velda: Boolean(veldaEndpoint),
         voiceTransport: googleApiKey ? 'gemini-live' : 'disabled',
-        databasePath
+        databasePath,
+        zaiModels: {
+          director: zaiDirectorModels,
+          background: zaiBackgroundModels,
+          visual: zaiVisualModels
+        }
       };
     }
   });

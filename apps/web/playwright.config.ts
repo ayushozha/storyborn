@@ -18,7 +18,7 @@ export default defineConfig({
   fullyParallel: false,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: `http://127.0.0.1:${PORT}`,
+    baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },
@@ -27,7 +27,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npx next dev --port ${PORT}`,
-    url: `http://127.0.0.1:${PORT}`,
+    url: `http://localhost:${PORT}`,
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
     env: {

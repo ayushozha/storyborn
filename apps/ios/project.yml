@@ -1,0 +1,61 @@
+name: Storyborn
+options:
+  bundleIdPrefix: com.storyborn
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  Storyborn:
+    type: application
+    platform: iOS
+    sources:
+      - path: Storyborn
+    resources:
+      - path: Storyborn/Resources/Fonts
+        optional: true
+        type: folder
+    info:
+      path: Storyborn/Info.plist
+      properties:
+        CFBundleDisplayName: Storyborn
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen:
+          UIColorName: ""
+          UIImageName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIStatusBarStyle: UIStatusBarStyleDarkContent
+        NSMicrophoneUsageDescription: "Storyborn uses your voice to direct scenes — speak a beat, the Director answers."
+        NSSpeechRecognitionUsageDescription: "Storyborn transcribes your direction so the Director can respond."
+        UIAppFonts:
+          - DMSerifDisplay-Regular.ttf
+          - DMSerifDisplay-Italic.ttf
+          - Fraunces-Light.ttf
+          - Fraunces-LightItalic.ttf
+          - Fraunces-Regular.ttf
+          - Fraunces-Italic.ttf
+          - Fraunces-Medium.ttf
+          - Geist-Light.ttf
+          - Geist-Regular.ttf
+          - Geist-Medium.ttf
+          - Geist-SemiBold.ttf
+          - JetBrainsMono-Regular.ttf
+          - JetBrainsMono-Medium.ttf
+          - NotoSerifKR-Regular.ttf
+          - NotoSerifKR-Medium.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.storyborn.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

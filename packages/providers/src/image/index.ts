@@ -1,5 +1,6 @@
 import type { ImageProviderName } from '@storyborn/shared';
 import { CogViewProvider, type CogViewProviderOptions } from './cogview.js';
+import { FallbackImageProvider } from './fallback.js';
 import { GeminiImageProvider, type GeminiImageProviderOptions } from './gemini.js';
 import { HuggingFaceProvider, type HuggingFaceProviderOptions } from './huggingface.js';
 import { MockImageProvider } from './mock.js';
@@ -16,7 +17,8 @@ export {
   ReplicateProvider,
   HuggingFaceProvider,
   VeldaImageProvider,
-  MockImageProvider
+  MockImageProvider,
+  FallbackImageProvider
 };
 
 /**
